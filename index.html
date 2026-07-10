@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:#06080D;}
+
+:root{
+  --bg:#06080D;
+  --navy:#0C1220;
+  --card:#101828;
+  --card2:#141E2E;
+  --border:#1E2D42;
+  --border2:rgba(255,255,255,0.05);
+
+  --kpmg:#00B0F0;
+  --pwc:#D04A02;
+  --deloitte:#86BC25;
+  --ey:#FFE600;
+
+  --t2a:#7C6EFA;
+  --t2b:#FA6E8A;
+  --t2c:#4FD8A4;
+
+  --white:#FFFFFF;
+  --light:#D8E8F8;
+  --muted:#6B85A3;
+  --faint:#2A3A50;
+
+  --gold:#FFB800;
+  --accent:#00C2FF;
+  --green:#00E5A0;
+  --red:#FF4B4B;
+}
+
+.slide{
+  width:1280px;height:720px;
+  position:relative;overflow:hidden;
+  display:none;
+}
+.slide.active{display:block;}
+
+/* ── SIDEBAR ── */
+.sb{
+  position:absolute;left:0;top:0;width:48px;height:720px;
+  background:var(--navy);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;
+  padding:16px 0;gap:4px;z-index:20;
+}
+.sb-logo{
+  width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,#00C2FF,#0055FF);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;color:#fff;margin-bottom:12px;
+}
+.sb-btn{
+  width:34px;height:34px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:800;color:var(--muted);
+  cursor:pointer;transition:.15s;border:1px solid transparent;
+  letter-spacing:.3px;
+}
+.sb-btn:hover{color:var(--white);background:var(--faint);}
+.sb-btn.on{color:var(--white);background:var(--faint);border-color:var(--border);}
+.sb-dots{
+  margin-top:auto;display:flex;flex-direction:column;
+  align-items:center;gap:4px;padding-bottom:4px;
+}
+.dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--faint);cursor:pointer;transition:.15s;
+}
+.dot.on{background:var(--accent);}
+.dot:hover{background:var(--muted);}
+
+/* ── HEADER ── */
+.hdr{
+  position:absolute;top:0;left:48px;right:0;height:54px;
+  background:var(--navy);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 24px;gap:12px;
+}
+.hdr-eyebrow{
+  font-size:9px;font-weight:800;letter-spacing:1.5px;
+  text-transform:uppercase;padding:3px 9px;border-radius:20px;
+  border:1px solid;
+}
+.hdr-title{font-size:17px;font-weight:800;color:var(--white);}
+.hdr-right{margin-left:auto;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.5px;}
+
+/* ── BODY ── */
+.body{
+  position:absolute;top:54px;left:48px;right:0;bottom:0;
+  overflow:hidden;
+}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;}
+.col{display:flex;flex-direction:column;gap:10px;}
+
+/* ── CARD ── */
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:14px 16px;
+}
+.card-sm{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:10px 14px;
+}
+
+/* ── FIRM CARD ── */
+.firm{
+  border-radius:12px;border:1px solid var(--border);
+  background:var(--card);overflow:hidden;
+}
+.firm-hdr{
+  padding:12px 16px;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid var(--border2);
+}
+.firm-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.firm-name{font-size:14px;font-weight:800;color:var(--white);}
+.firm-tag{
+  margin-left:auto;font-size:9px;font-weight:700;
+  padding:2px 8px;border-radius:12px;letter-spacing:.5px;
+  border:1px solid;
+}
+.firm-body{padding:12px 16px;}
+.firm-label{
+  font-size:9px;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;
+}
+.firm-items{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;}
+.firm-item{
+  font-size:10.5px;color:var(--light);line-height:1.45;
+  padding-left:12px;position:relative;
+}
+.firm-item::before{
+  content:"";position:absolute;left:0;top:6px;
+  width:5px;height:5px;border-radius:50%;background:currentColor;
+  flex-shrink:0;
+}
+
+/* ── SERVICE ROW ── */
+.svc{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:8px 12px;border-radius:8px;
+  border:1px solid var(--border2);
+  background:rgba(255,255,255,.02);
+}
+.svc-icon{font-size:14px;flex-shrink:0;margin-top:1px;}
+.svc-title{font-size:11px;font-weight:700;color:var(--white);margin-bottom:2px;}
+.svc-desc{font-size:10px;color:var(--muted);line-height:1.5;}
+
+/* ── DELIVERABLE TAG ── */
+.del{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:6px;font-size:10px;font-weight:700;
+  border:1px solid;margin:2px;
+}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{
+  font-size:9px;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.8px;
+  padding:7px 12px;text-align:left;
+  border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.02);
+}
+.tbl td{
+  padding:7px 12px;border-bottom:1px solid var(--border2);
+  font-size:10.5px;color:var(--light);vertical-align:top;
+  line-height:1.45;
+}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:rgba(255,255,255,.02);}
+
+/* ── BADGE ── */
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:2px 8px;border-radius:12px;font-size:9px;font-weight:800;
+  white-space:nowrap;
+}
+
+/* ── HIGHLIGHT ── */
+.hl{border-radius:10px;padding:12px 16px;border:1px solid;}
+.hl p{font-size:11px;color:var(--light);line-height:1.6;}
+.hl strong{font-weight:700;}
+
+/* ── PROGRESS BAR ── */
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.bar-label{font-size:10px;color:var(--muted);width:80px;flex-shrink:0;}
+.bar-track{flex:1;height:6px;background:var(--faint);border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;}
+.bar-val{font-size:10px;font-weight:700;width:36px;text-align:right;flex-shrink:0;}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:8px;z-index:999;
+  background:rgba(6,8,13,.95);border:1px solid var(--border);
+  border-radius:24px;padding:5px 14px;
+}
+.nav button{
+  background:none;border:none;color:var(--muted);cursor:pointer;
+  font-size:12px;padding:3px 10px;border-radius:12px;transition:.15s;
+}
+.nav button:hover{color:var(--white);}
+.nav-lbl{font-size:10.5px;color:var(--accent);font-weight:700;min-width:140px;text-align:center;}
+
+/* PROG LINE */
+.pline{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--border);}
+.pfill{height:100%;background:var(--accent);transition:width .3s;}
+
+@media print{.nav,.sb{display:none;}.slide{display:block!important;page-break-after:always;}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- S1: 封面 / 市場架構 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide active" id="s1" data-sec="OV">
+<div class="sb" id="sb1">
+  <div class="sb-logo">S</div>
+  <div class="sb-btn on" onclick="jumpSec('OV')">總覽</div>
+  <div class="sb-btn" onclick="jumpSec('BIG4')">四大</div>
+  <div class="sb-btn" onclick="jumpSec('T2')">中型</div>
+  <div class="sb-btn" onclick="jumpSec('DEL')">成品</div>
+  <div class="sb-dots" id="d1"></div>
+</div>
+<div class="hdr">
+  <span class="hdr-eyebrow" style="color:var(--accent);border-color:rgba(0,194,255,.3);background:rgba(0,194,255,.08);">競爭者情報</span>
+  <div class="hdr-title">台灣 ESG 顧問市場：玩家、服務、成品全解析</div>
+  <div class="hdr-right">1 / 10</div>
+</div>
+<div class="body" style="padding:18px 22px;">
+  <!-- 市場全覽圖 -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px;">
+    <!-- 左：四層架構 -->
+    <div class="col">
+      <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">市場競爭四層架構</div>
+      <!-- 層一 -->
+      <div style="border-radius:10px;border:1px solid rgba(0,176,240,.3);background:rgba(0,176,240,.06);padding:11px 14px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--kpmg);"></div>
+          <span style="font-size:11px;font-weight:800;color:var(--white);">第一層：四大會計師事務所</span>
+          <span class="badge" style="background:rgba(255,75,75,.15);color:var(--red);border:1px solid rgba(255,75,75,.3);margin-left:auto;">高費用</span>
+        </div>
+        <div style="font-size:10px;color:var(--muted);line-height:1.5;">KPMG 安侯永續 · PwC 資誠 · Deloitte 勤業眾信 · EY 安永<br>服務：策略規劃 + DJSI + IFRS S1/S2 + 確信　客群：前100大上市公司</div>
+      </div>
+      <!-- 層二 -->
+      <div style="border-radius:10px;border:1px solid rgba(124,110,250,.3);background:rgba(124,110,250,.06);padding:11px 14px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--t2a);"></div>
+          <span style="font-size:11px;font-weight:800;color:var(--white);">第二層：中型專業 ESG 顧問</span>
+          <span class="badge" style="background:rgba(255,184,0,.15);color:var(--gold);border:1px solid rgba(255,184,0,.3);margin-left:auto;">中費用</span>
+        </div>
+        <div style="font-size:10px;color:var(--muted);line-height:1.5;">成創永續 · 永續國際顧問(ESGIG) · 步臻低碳策略 · 競爭力企管<br>服務：盤查輔導 + GRI報告書　客群：中小型上市公司 / 供應商</div>
+      </div>
+      <!-- 層三 -->
+      <div style="border-radius:10px;border:1px solid rgba(79,216,164,.3);background:rgba(79,216,164,.06);padding:11px 14px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--t2c);"></div>
+          <span style="font-size:11px;font-weight:800;color:var(--white);">第三層：軟體商跨入</span>
+          <span class="badge" style="background:rgba(0,194,255,.1);color:var(--accent);border:1px solid rgba(0,194,255,.25);margin-left:auto;">軟體授權</span>
+        </div>
+        <div style="font-size:10px;color:var(--muted);line-height:1.5;">鼎新「碳總管」· 昕力 GreenSwift · Cloudmax 匯智<br>服務：碳盤查 SaaS　弱點：不做完整報告書</div>
+      </div>
+      <!-- 層四 -->
+      <div style="border-radius:10px;border:1px solid var(--border);background:var(--card);padding:11px 14px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--muted);"></div>
+          <span style="font-size:11px;font-weight:800;color:var(--white);">第四層：媒體 / 訓練機構</span>
+          <span class="badge" style="background:rgba(139,163,193,.1);color:var(--muted);border:1px solid var(--border);margin-left:auto;">課程費</span>
+        </div>
+        <div style="font-size:10px;color:var(--muted);line-height:1.5;">今周刊 ESG 學院 · BSI 英標 · SGS 台灣<br>服務：教育訓練 / ISO課程　弱點：教完不負責執行</div>
+      </div>
+    </div>
+    <!-- 右：關鍵數據 + 確信說明 -->
+    <div class="col">
+      <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">市場關鍵數字</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="card" style="text-align:center;padding:12px 8px;">
+          <div style="font-size:28px;font-weight:900;color:var(--accent);">1,800+</div>
+          <div style="font-size:9.5px;color:var(--muted);margin-top:4px;line-height:1.4;">家上市櫃公司<br>全面強制揭露</div>
+        </div>
+        <div class="card" style="text-align:center;padding:12px 8px;">
+          <div style="font-size:28px;font-weight:900;color:var(--gold);">2,000+</div>
+          <div style="font-size:9.5px;color:var(--muted);margin-top:4px;line-height:1.4;">個顧問職位缺口<br>人才根本不夠</div>
+        </div>
+        <div class="card" style="text-align:center;padding:12px 8px;">
+          <div style="font-size:28px;font-weight:900;color:var(--green);">59%</div>
+          <div style="font-size:9.5px;color:var(--muted);margin-top:4px;line-height:1.4;">2024年報告書<br>有第三方確信</div>
+        </div>
+        <div class="card" style="text-align:center;padding:12px 8px;">
+          <div style="font-size:28px;font-weight:900;color:var(--red);">100</div>
+          <div style="font-size:9.5px;color:var(--muted);margin-top:4px;line-height:1.4;">大以外的企業<br>四大幾乎服務不到</div>
+        </div>
+      </div>
+      <div class="hl" style="background:rgba(0,194,255,.06);border-color:rgba(0,194,255,.2);">
+        <p><strong style="color:var(--accent);">⚠️ 重要：確信資格只有特定機構才有</strong><br><br>
+        能出具正式確信聲明書的機構：四大會計師事務所、SGS、BSI、TÜV NORD、DNV、Bureau Veritas。<br><br>
+        <strong>中型顧問公司幫你寫完報告書，確信還是要找別人。</strong>這代表中型顧問不是全套服務，客戶往往要分兩家付費。</p>
+      </div>
+      <div class="hl" style="background:rgba(0,229,160,.05);border-color:rgba(0,229,160,.2);">
+        <p><strong style="color:var(--green);">🎯 Solvyn AI 的機會</strong>：1,500+ 家中小型上市公司是無人好好服務的空白地帶。四大太貴、中型顧問人力滿載、軟體商不做報告書。<strong>這就是我們的戰場。</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pline"><div class="pfill" style="width:10%"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- S2: KPMG 深度 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide" id="s2" data-sec="BIG4">
+<div class="sb">
+  <div class="sb-logo">S</div>
+  <div class="sb-btn" onclick="jumpSec('OV')">總覽</div>
+  <div class="sb-btn on" onclick="jumpSec('BIG4')">四大</div>
+  <div class="sb-btn" onclick="jumpSec('T2')">中型</div>
+  <div class="sb-btn" onclick="jumpSec('DEL')">成品</div>
+  <div class="sb-dots" id="d2"></div>
+</div>
+<div class="hdr">
+  <span class="hdr-eyebrow" style="color:var(--kpmg);border-color:rgba(0,176,240,.3);background:rgba(0,176,240,.08);">四大 · KPMG</span>
+  <div class="hdr-title">KPMG 安侯永續——台灣最大 ESG 顧問，服務全解析</div>
+  <div class="hdr-right">2 / 10</div>
+</div>
+<div class="body" style="padding:16px 22px;">
+  <div class="g2">
+    <div class="col">
+      <div class="firm-label">核心服務項目</div>
+      <div class="svc"><div class="svc-icon">🎯</div><div><div class="svc-title">DJSI 道瓊永續指數輔導</div><div class="svc-desc">幫企業填寫 S&P Global 年度問卷（300題+），每題回答策略都有學問。台灣幾十家 DJSI 成分股企業多是 KPMG 客戶。費用：30–80萬/年，另外再加報告書費。</div></div></div>
+      <div class="svc"><div class="svc-icon">📋</div><div><div class="svc-title">永續報告書全程製作</div><div class="svc-desc">從各部門數據收集、訪談、GRI 準則對應，到完整報告書撰寫、設計、定稿。全程3–5個月，顧問深度參與每個步驟。費用：報告書 150–500萬，依企業規模和準則複雜度。</div></div></div>
+      <div class="svc"><div class="svc-icon">🌡️</div><div><div class="svc-title">IFRS S1/S2 接軌輔導</div><div class="svc-desc">氣候情境分析、氣候財務風險量化、與年報整合的揭露框架建立。這是目前成長最快的服務，100億以上企業 2026 年就要適用，需求急迫。費用：50–200萬，依情境分析複雜度。</div></div></div>
+      <div class="svc"><div class="svc-icon">✅</div><div><div class="svc-title">溫室氣體確信（第三方查核）</div><div class="svc-desc">以獨立第三方身份查核排放數據，出具確信聲明書。有限確信 20–50萬，合理確信 50–120萬。理論上不應同時做顧問又做確信，但台灣監管未嚴格要求分開。</div></div></div>
+      <div class="svc"><div class="svc-icon">🌐</div><div><div class="svc-title">自然相關揭露 (TNFD) / 供應鏈盡職調查</div><div class="svc-desc">最新的 ESG 前沿服務，TNFD 是針對生物多樣性和自然資本的揭露框架。供應鏈盡職調查幫企業評估供應鏈的 ESG 風險與機會。費用：80–300萬以上。</div></div></div>
+    </div>
+    <div class="col">
+      <div class="firm-label">成品清單</div>
+      <div class="card" style="padding:12px 14px;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          <span class="del" style="color:var(--kpmg);border-color:rgba(0,176,240,.3);background:rgba(0,176,240,.08);">📄 永續報告書 80–150頁</span>
+          <span class="del" style="color:var(--kpmg);border-color:rgba(0,176,240,.3);background:rgba(0,176,240,.08);">🔏 確信聲明書 2–4頁</span>
+          <span class="del" style="color:var(--kpmg);border-color:rgba(0,176,240,.3);background:rgba(0,176,240,.08);">📊 GRI 索引對應表</span>
+          <span class="del" style="color:var(--kpmg);border-color:rgba(0,176,240,.3);background:rgba(0,176,240,.08);">🌡️ 氣候風險評估報告 30–50頁</span>
+          <span class="del" style="color:var(--kpmg);border-color:rgba(0,176,240,.3);background:rgba(0,176,240,.08);">📈 DJSI 問卷填寫策略</span>
+          <span class="del" style="color:var(--kpmg);border-color:rgba(0,176,240,.3);background:rgba(0,176,240,.08);">📋 重大性議題矩陣</span>
+        </div>
+        <div style="font-size:10px;color:var(--muted);line-height:1.5;">報告書特色：<strong style="color:var(--light);">中英雙語、精美設計、150頁左右、KPMG 品牌包裝明顯</strong>。GRI索引是標準附件，讓讀者快速查找每個 GRI準則對應頁碼。</div>
+      </div>
+      <div class="firm-label" style="margin-top:4px;">客戶輪廓</div>
+      <div class="card" style="padding:12px 14px;">
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="bar-row"><span class="bar-label">資本額</span><div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--kpmg);"></div></div><span class="bar-val" style="color:var(--kpmg);">500億+</span></div>
+          <div class="bar-row"><span class="bar-label">ESG成熟度</span><div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--kpmg);"></div></div><span class="bar-val" style="color:var(--kpmg);">高</span></div>
+          <div class="bar-row"><span class="bar-label">年預算</span><div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--kpmg);"></div></div><span class="bar-val" style="color:var(--kpmg);">100萬+</span></div>
+        </div>
+        <div style="margin-top:10px;font-size:10px;color:var(--muted);line-height:1.5;">代表客戶：<strong style="color:var(--light);">台積電、鴻海、富邦金、國泰金、中鋼、台灣大哥大</strong>等市值前100大企業。累積服務超過500家次，但每年新案僅幾十件，服務容量極有限。</div>
+      </div>
+      <div class="hl" style="background:rgba(255,75,75,.06);border-color:rgba(255,75,75,.2);">
+        <p><strong style="color:var(--red);">弱點</strong>：費用高達中小企業無法負擔；服務容量有限；中小型上市公司排不進去；人工流程為主，無法規模化。<strong>這就是我們的切入口。</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pline"><div class="pfill" style="width:20%"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- S3: PwC + EY -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide" id="s3" data-sec="BIG4">
+<div class="sb">
+  <div class="sb-logo">S</div>
+  <div class="sb-btn" onclick="jumpSec('OV')">總覽</div>
+  <div class="sb-btn on" onclick="jumpSec('BIG4')">四大</div>
+  <div class="sb-btn" onclick="jumpSec('T2')">中型</div>
+  <div class="sb-btn" onclick="jumpSec('DEL')">成品</div>
+  <div class="sb-dots" id="d3"></div>
+</div>
+<div class="hdr">
+  <span class="hdr-eyebrow" style="color:var(--pwc);border-color:rgba(208,74,2,.3);background:rgba(208,74,2,.08);">四大 · PwC / EY</span>
+  <div class="hdr-title">PwC 資誠 × EY 安永——氣候財務 & 治理的專家</div>
+  <div class="hdr-right">3 / 10</div>
+</div>
+<div class="body" style="padding:16px 22px;">
+  <div class="g2">
+    <!-- PwC -->
+    <div class="col">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--pwc);"></div>
+        <span style="font-size:13px;font-weight:800;color:var(--white);">PwC 資誠永續發展服務</span>
+        <span class="badge" style="background:rgba(208,74,2,.15);color:var(--pwc);border:1px solid rgba(208,74,2,.3);">氣候財務強項</span>
+      </div>
+      <div class="svc"><div class="svc-icon">🌡️</div><div><div class="svc-title">氣候風險財務量化（IFRS S2 核心）</div><div class="svc-desc">把「溫度上升1.5度和3度」對企業財務的衝擊數字化——資產減損、保險成本、營收風險。需要結合氣候科學和財務模型，PwC 在台灣四大中這塊最強。費用：80–300萬。</div></div></div>
+      <div class="svc"><div class="svc-icon">💰</div><div><div class="svc-title">永續金融產品設計</div><div class="svc-desc">協助銀行設計綠色債券、ESG 貸款連結條款、永續連結債券（SLB）。幫企業發行綠色債券時準備第三方認證文件（Second Party Opinion）。</div></div></div>
+      <div class="svc"><div class="svc-icon">🔗</div><div><div class="svc-title">供應鏈永續稽核</div><div class="svc-desc">不只收數據，實地去供應商工廠稽核勞工條件、環保設施、安全管理。適合有 Apple / Nike 等品牌客戶要求的製造業。費用依稽核廠數計算。</div></div></div>
+      <div class="svc"><div class="svc-icon">📋</div><div><div class="svc-title">永續報告書 + 確信</div><div class="svc-desc">標準服務，跟 KPMG 類似。PwC 的報告書以資訊密度高、財務語言整合強著稱，比 KPMG 更偏向投資人視角。</div></div></div>
+      <div class="card" style="padding:10px 14px;margin-top:2px;">
+        <div style="font-size:10px;color:var(--muted);margin-bottom:6px;">主要客群</div>
+        <div style="font-size:10.5px;color:var(--light);line-height:1.5;"><strong>金融業比例最高</strong>（銀行、保險需要氣候壓力測試）、有海外上市需求的科技業（PwC 國際網絡強）。費用與 KPMG 相近：報告書 150–400萬。</div>
+      </div>
+    </div>
+    <!-- EY -->
+    <div class="col">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--ey);"></div>
+        <span style="font-size:13px;font-weight:800;color:var(--white);">EY 安永</span>
+        <span class="badge" style="background:rgba(255,230,0,.12);color:var(--ey);border:1px solid rgba(255,230,0,.3);">公司治理強項</span>
+      </div>
+      <div class="svc"><div class="svc-icon">🏛️</div><div><div class="svc-title">董事會永續職能強化</div><div class="svc-desc">幫董事會成員做 ESG 教育訓練、協助建立永續委員會章程、設計永續治理架構。IFRS S1/S2 要求董事會層級的氣候監督，這個服務越來越被要求。</div></div></div>
+      <div class="svc"><div class="svc-icon">💼</div><div><div class="svc-title">永續薪酬連結設計</div><div class="svc-desc">把 ESG 指標（碳排放目標達成率、員工安全事故率等）連結到高管薪酬的機制設計。IFRS S1 要求揭露，但怎麼設計是學問。EY 的 HR 顧問背景讓這塊特別強。</div></div></div>
+      <div class="svc"><div class="svc-icon">⚖️</div><div><div class="svc-title">永續相關法律風險評估</div><div class="svc-desc">ESG 訴訟風險（氣候訴訟、漂綠指控）評估。EY 跨法律和顧問的背景讓他們可以從法律角度分析 ESG 揭露的潛在責任。</div></div></div>
+      <div class="svc"><div class="svc-icon">📋</div><div><div class="svc-title">永續報告書 + 確信</div><div class="svc-desc">標準服務。EY 的報告書在治理（G）章節特別詳細，適合治理評鑑得分要求高的企業。費用：報告書 120–350萬。</div></div></div>
+      <div class="card" style="padding:10px 14px;margin-top:2px;">
+        <div style="font-size:10px;color:var(--muted);margin-bottom:6px;">主要客群</div>
+        <div style="font-size:10.5px;color:var(--light);line-height:1.5;"><strong>金融控股公司和大型傳產</strong>為主（治理議題重要）。有董事會改組需求或剛設立永續委員會的企業是主要目標。</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pline"><div class="pfill" style="width:30%"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- S4: Deloitte -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide" id="s4" data-sec="BIG4">
+<div class="sb">
+  <div class="sb-logo">S</div>
+  <div class="sb-btn" onclick="jumpSec('OV')">總覽</div>
+  <div class="sb-btn on" onclick="jumpSec('BIG4')">四大</div>
+  <div class="sb-btn" onclick="jumpSec('T2')">中型</div>
+  <div class="sb-btn" onclick="jumpSec('DEL')">成品</div>
+  <div class="sb-dots" id="d4"></div>
+</div>
+<div class="hdr">
+  <span class="hdr-eyebrow" style="color:var(--deloitte);border-color:rgba(134,188,37,.3);background:rgba(134,188,37,.08);">四大 · Deloitte</span>
+  <div class="hdr-title">Deloitte 勤業眾信——製造業供應鏈 ESG 的主要玩家</div>
+  <div class="hdr-right">4 / 10</div>
+</div>
+<div class="body" style="padding:16px 22px;">
+  <div class="g2">
+    <div class="col">
+      <div class="firm-label">核心服務項目</div>
+      <div class="svc"><div class="svc-icon">🏭</div><div><div class="svc-title">RBA 責任商業聯盟稽核輔導</div><div class="svc-desc">RBA（原 EICC）是電子製造業的供應商社會責任標準，涵蓋勞工、健康安全、環境、倫理、管理系統5大面向。Deloitte 幫企業填 SAQ 問卷、準備實地稽核、處理缺失項目改善。Apple、Dell、HP 供應商幾乎都要做。</div></div></div>
+      <div class="svc"><div class="svc-icon">🌱</div><div><div class="svc-title">碳中和路徑規劃（Net Zero Roadmap）</div><div class="svc-desc">幫企業設定 2030、2050 減碳里程碑。分析哪些靠自身節能減碳、哪些要買再生能源憑證（REC）、哪些要購買碳權（碳抵換）。整套計畫通常包含碳預算分配和投資試算。費用：50–150萬。</div></div></div>
+      <div class="svc"><div class="svc-icon">♻️</div><div><div class="svc-title">RE100 / SBTi 目標設定</div><div class="svc-desc">RE100 是承諾 100% 再生能源的倡議，SBTi 是科學基礎減碳目標。Deloitte 幫企業評估是否符合加入條件、制定符合要求的目標、提交申請。台積電供應商加入 RE100 的需求暴增。</div></div></div>
+      <div class="svc"><div class="svc-icon">📋</div><div><div class="svc-title">ESG 策略顧問 + 永續報告書</div><div class="svc-desc">跟其他四大類似的標準服務，但 Deloitte 的製造業審計客戶多，報告書在環境數據的深度上通常更強。費用：120–400萬。</div></div></div>
+      <div class="svc"><div class="svc-icon">🔍</div><div><div class="svc-title">ESG 盡職調查（M&A 用途）</div><div class="svc-desc">企業併購時對目標公司做 ESG 盡職調查，評估潛在的環境負債、社會風險、治理問題。這是 Deloitte 特有的強項，因為他們本來就強在 M&A 財務顧問。</div></div></div>
+    </div>
+    <div class="col">
+      <div class="firm-label">成品清單</div>
+      <div class="card" style="padding:12px 14px;margin-bottom:10px;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          <span class="del" style="color:var(--deloitte);border-color:rgba(134,188,37,.3);background:rgba(134,188,37,.07);">📄 永續報告書 80–140頁</span>
+          <span class="del" style="color:var(--deloitte);border-color:rgba(134,188,37,.3);background:rgba(134,188,37,.07);">🔏 確信聲明書</span>
+          <span class="del" style="color:var(--deloitte);border-color:rgba(134,188,37,.3);background:rgba(134,188,37,.07);">🗺️ 碳中和路徑圖</span>
+          <span class="del" style="color:var(--deloitte);border-color:rgba(134,188,37,.3);background:rgba(134,188,37,.07);">📊 RBA 稽核準備報告</span>
+          <span class="del" style="color:var(--deloitte);border-color:rgba(134,188,37,.3);background:rgba(134,188,37,.07);">🎯 SBTi 目標設定文件</span>
+          <span class="del" style="color:var(--deloitte);border-color:rgba(134,188,37,.3);background:rgba(134,188,37,.07);">🔍 ESG 盡職調查報告</span>
+        </div>
+      </div>
+      <div class="firm-label">主要客群</div>
+      <div class="card" style="padding:12px 14px;margin-bottom:10px;">
+        <div style="font-size:10.5px;color:var(--light);line-height:1.6;">
+          <strong style="color:var(--deloitte);">電子製造業比例最高</strong>——鴻海、緯創、仁寶、廣達等大型代工廠。這些客戶同時有 RBA 稽核要求 + ESG 揭露需求 + 客戶（Apple）的 Scope 3 數據要求，是最複雜的 ESG 需求組合。<br><br>
+          另外 M&A 活躍的集團（例如有頻繁併購需求的企業）也是 Deloitte ESG 盡調的主要客群。
+        </div>
+      </div>
+      <div class="hl" style="background:rgba(255,75,75,.06);border-color:rgba(255,75,75,.2);">
+        <p><strong style="color:var(--red);">弱點</strong>：RBA 稽核是 Deloitte 的招牌，但服務費用也最高。中小型供應商通常付不起，只能找便宜的稽核機構，或根本還沒做。<br><br><strong>對我們的意義：</strong>Deloitte 服務的是供應鏈頂端，往下的中小型供應商是我們可以服務的群體。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pline"><div class="pfill" style="width:40%"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- S5: 四大費用比較 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide" id="s5" data-sec="BIG4">
+<div class="sb">
+  <div class="sb-logo">S</div>
+  <div class="sb-btn" onclick="jumpSec('OV')">總覽</div>
+  <div class="sb-btn on" onclick="jumpSec('BIG4')">四大</div>
+  <div class="sb-btn" onclick="jumpSec('T2')">中型</div>
+  <div class="sb-btn" onclick="jumpSec('DEL')">成品</div>
+  <div class="sb-dots" id="d5"></div>
+</div>
+<div class="hdr">
+  <span class="hdr-eyebrow" style="color:var(--gold);border-color:rgba(255,184,0,.3);background:rgba(255,184,0,.08);">四大 · 費用比較</span>
+  <div class="hdr-title">四大服務費用完整比較表 × 客戶定位矩陣</div>
+  <div class="hdr-right">5 / 10</div>
+</div>
+<div class="body" style="padding:16px 22px;">
+  <table class="tbl" style="margin-bottom:14px;">
+    <thead>
+      <tr>
+        <th style="width:120px;">服務項目</th>
+        <th style="color:var(--kpmg);">KPMG 安侯</th>
+        <th style="color:var(--pwc);">PwC 資誠</th>
+        <th style="color:var(--deloitte);">Deloitte 勤業</th>
+        <th style="color:var(--ey);">EY 安永</th>
+        <th style="width:180px;">說明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>永續報告書</strong><br><span style="color:var(--muted);font-size:9.5px;">GRI 全程製作</span></td>
+        <td><strong style="color:var(--kpmg);">150–500萬</strong></td>
+        <td><strong style="color:var(--pwc);">150–400萬</strong></td>
+        <td><strong style="color:var(--deloitte);">120–400萬</strong></td>
+        <td><strong style="color:var(--ey);">120–350萬</strong></td>
+        <td style="color:var(--muted);">依頁數、子公司數量、GRI準則複雜度而定</td>
+      </tr>
+      <tr>
+        <td><strong>有限確信</strong><br><span style="color:var(--muted);font-size:9.5px;">Scope 1&2</span></td>
+        <td><strong style="color:var(--kpmg);">20–50萬</strong></td>
+        <td><strong style="color:var(--pwc);">20–50萬</strong></td>
+        <td><strong style="color:var(--deloitte);">20–50萬</strong></td>
+        <td><strong style="color:var(--ey);">20–50萬</strong></td>
+        <td style="color:var(--muted);">四大確信費用相近，SGS/BSI 通常便宜 20–30%</td>
+      </tr>
+      <tr>
+        <td><strong>合理確信</strong><br><span style="color:var(--muted);font-size:9.5px;">含子公司</span></td>
+        <td><strong style="color:var(--kpmg);">50–120萬</strong></td>
+        <td><strong style="color:var(--pwc);">50–120萬</strong></td>
+        <td><strong style="color:var(--deloitte);">50–100萬</strong></td>
+        <td><strong style="color:var(--ey);">50–100萬</strong></td>
+        <td style="color:var(--muted);">含多廠查訪，費用依廠區數量增加</td>
+      </tr>
+      <tr>
+        <td><strong>DJSI 輔導</strong></td>
+        <td><strong style="color:var(--kpmg);">30–80萬</strong></td>
+        <td><strong style="color:var(--pwc);">30–60萬</strong></td>
+        <td><strong style="color:var(--deloitte);">30–60萬</strong></td>
+        <td><strong style="color:var(--ey);">30–60萬</strong></td>
+        <td style="color:var(--muted);">不含報告書費，每年重複付費</td>
+      </tr>
+      <tr>
+        <td><strong>IFRS S1/S2</strong><br><span style="color:var(--muted);font-size:9.5px;">含情境分析</span></td>
+        <td><strong style="color:var(--kpmg);">50–200萬</strong></td>
+        <td><strong style="color:var(--pwc);">80–300萬</strong></td>
+        <td><strong style="color:var(--deloitte);">50–150萬</strong></td>
+        <td><strong style="color:var(--ey);">50–150萬</strong></td>
+        <td style="color:var(--muted);">氣候情境分析最貴，PwC 在這塊強且貴</td>
+      </tr>
+      <tr>
+        <td><strong>碳中和路徑</strong></td>
+        <td><strong style="color:var(--kpmg);">50–150萬</strong></td>
+        <td><strong style="color:var(--pwc);">60–200萬</strong></td>
+        <td><strong style="color:var(--deloitte);">50–150萬</strong></td>
+        <td><strong style="color:var(--ey);">50–120萬</strong></td>
+        <td style="color:var(--muted);">依減碳路徑複雜度和年限而定</td>
+      </tr>
+      <tr>
+        <td><strong>典型年度總費用</strong></td>
+        <td><strong style="color:var(--kpmg);font-size:13px;">200–800萬</strong></td>
+        <td><strong style="color:var(--pwc);font-size:13px;">200–700萬</strong></td>
+        <td><strong style="color:var(--deloitte);font-size:13px;">150–600萬</strong></td>
+        <td><strong style="color:var(--ey);font-size:13px;">150–600萬</strong></td>
+        <td style="color:var(--muted);">報告書 + 確信 + 1–2 個專項服務的組合</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="g2">
+    <div class="hl" style="background:rgba(255,75,75,.06);border-color:rgba(255,75,75,.2);">
+      <p><strong style="color:var(--red);">💡 四大的本質</strong>：四大的 ESG 顧問費用不是「貴」，是「企業規模夠大時合理的支出」。台積電的永續報告書讀者是全球機構投資人，花 500 萬請四大做是值得的。但對資本額 40 億的中型上市公司，同樣的服務要 150 萬，預算根本撐不住，也沒有必要做到那個等級。<strong>這個落差就是市場缺口。</strong></p>
+    </div>
+    <div class="hl" style="background:rgba(0,229,160,.05);border-color:rgba(0,229,160,.2);">
+      <p><strong style="color:var(--green);">🎯 我們的定價座標</strong>：我們的 Starter 方案 8–15 萬、Professional 20–40 萬，對比四大的 150 萬起跳，省下 70–80%。對中小型上市公司來說，這不是「比較便宜的選擇」，這是「唯一可以負擔的選擇」，而且品質要能通過第三方確信。</p>
+    </div>
+  </div>
+</div>
+<div class="pline"><div class="pfill" style="width:50%"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- S6: 成創 + ESGIG -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide" id="s6" data-sec="T2">
+<div class="sb">
+  <div class="sb-logo">S</div>
+  <div class="sb-btn" onclick="jumpSec('OV')">總覽</div>
+  <div class="sb-btn" onclick="jumpSec('BIG4')">四大</div>
+  <div class="sb-btn on" onclick="jumpSec('T2')">中型</div>
+  <div class="sb-btn" onclick="jumpSec('DEL')">成品</div>
+  <div class="sb-dots" id="d6"></div>
+</div>
+<div class="hdr">
+  <span class="hdr-eyebrow" style="color:var(--t2a);border-color:rgba(124,110,250,.3);background:rgba(124,110,250,.08);">中型顧問 · 成創 / ESGIG</span>
+  <div class="hdr-title">成創永續 × 永續國際顧問——中小型企業的主要服務者</div>
+  <div class="hdr-right">6 / 10</div>
+</div>
+<div class="body" style="padding:16px 22px;">
+  <div class="g2">
+    <!-- 成創 -->
+    <div class="col">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--t2a);"></div>
+        <span style="font-size:13px;font-weight:800;color:var(--white);">成創永續</span>
+        <span class="badge" style="background:rgba(124,110,250,.15);color:var(--t2a);border:1px solid rgba(124,110,250,.3);">成大技轉 · 南台灣深耕10年+</span>
+      </div>
+      <div class="svc"><div class="svc-icon">🔬</div><div><div class="svc-title">ISO 14064-1 溫室氣體盤查輔導</div><div class="svc-desc">派顧問進駐客戶公司，一起做活動數據盤點、排放邊界定義、係數選用、Scope 1&2 計算。最終產出符合 ISO 14064-1 標準的盤查報告書（30–60 頁）。這是核心服務。費用：8–20 萬/次。</div></div></div>
+      <div class="svc"><div class="svc-icon">📝</div><div><div class="svc-title">GRI 永續報告書撰寫</div><div class="svc-desc">收集各部門 ESG 數據（環境、社會、治理各指標）、訪談相關主管、對應 GRI 2021 準則撰寫報告書全文。全程 3–4 個月。費用：20–50 萬，不含確信費用。</div></div></div>
+      <div class="svc"><div class="svc-icon">👣</div><div><div class="svc-title">產品碳足跡（ISO 14067）</div><div class="svc-desc">針對單一產品從原料到出廠的全生命週期碳足跡計算。客戶通常是因為下游品牌商（Apple、Nike）要求才來做。費用：5–15 萬/個產品。</div></div></div>
+      <div class="card" style="padding:10px 14px;">
+        <div style="font-size:10px;color:var(--muted);margin-bottom:5px;">客戶輪廓 & 弱點</div>
+        <div style="font-size:10.5px;color:var(--light);line-height:1.5;">資本額 20–80 億製造業，<strong>南部為主</strong>（台南、高雄）。通常是第一次做盤查的企業。<br><br><span style="color:var(--red);">弱點：</span>人力有限，旺季（Q1）顧問滿載；每年案量頂多幾十件；Scope 3 能力薄弱；確信要另找機構。知識留在顧問身上不在客戶系統裡。</div>
+      </div>
+    </div>
+    <!-- ESGIG -->
+    <div class="col">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--t2b);"></div>
+        <span style="font-size:13px;font-weight:800;color:var(--white);">永續國際顧問（ESGIG）</span>
+        <span class="badge" style="background:rgba(250,110,138,.15);color:var(--t2b);border:1px solid rgba(250,110,138,.3);">一站式 · 出口製造業強</span>
+      </div>
+      <div class="svc"><div class="svc-icon">🎯</div><div><div class="svc-title">SBTi 科學基礎減碳目標設定</div><div class="svc-desc">協助企業設定符合巴黎協定 1.5 度目標的減碳目標，提交 SBTi 申請並追蹤審核過程。台灣中型顧問中少數有做 SBTi 的公司。費用：15–30 萬/案。</div></div></div>
+      <div class="svc"><div class="svc-icon">🏭</div><div><div class="svc-title">RBA SAQ 自評 + 稽核準備</div><div class="svc-desc">幫電子業供應商填 RBA 的 SAQ（自我評估問卷）、找出缺失項、協助改善、準備 VAP 稽核。比 Deloitte 便宜很多，適合中小型供應商。費用：5–15 萬/案。</div></div></div>
+      <div class="svc"><div class="svc-icon">📋</div><div><div class="svc-title">ISO 14064 + GRI 一站式服務</div><div class="svc-desc">盤查 + 報告書一起做，不用分兩家委託。這是 ESGIG 的主要訴求。確信仍需找第三方機構（通常介紹合作的 TÜV NORD 或 BSI）。費用：25–60 萬全包。</div></div></div>
+      <div class="svc"><div class="svc-icon">🌐</div><div><div class="svc-title">CBAM 因應 + 產品碳足跡</div><div class="svc-desc">幫出口歐盟的企業計算產品內嵌碳排放、準備 CBAM 申報文件。需求從 2023 年過渡期開始暴增。費用：10–25 萬/案。</div></div></div>
+      <div class="card" style="padding:10px 14px;">
+        <div style="font-size:10px;color:var(--muted);margin-bottom:5px;">客戶輪廓 & 弱點</div>
+        <div style="font-size:10.5px;color:var(--light);line-height:1.5;">資本額 20–200 億，北中部為主。出口電子製造業比例高。<br><br><span style="color:var(--red);">弱點：</span>規模仍小，人力擴張速度趕不上市場需求；Scope 3 供應商數據收集沒有系統化工具；每位顧問手上案量已飽和。</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pline"><div class="pfill" style="width:60%"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- S7: 步臻 + 競爭力 + 軟體商 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide" id="s7" data-sec="T2">
+<div class="sb">
+  <div class="sb-logo">S</div>
+  <div class="sb-btn" onclick="jumpSec('OV')">總覽</div>
+  <div class="sb-btn" onclick="jumpSec('BIG4')">四大</div>
+  <div class="sb-btn on" onclick="jumpSec('T2')">中型</div>
+  <div class="sb-btn" onclick="jumpSec('DEL')">成品</div>
+  <div class="sb-dots" id="d7"></div>
+</div>
+<div class="hdr">
+  <span class="hdr-eyebrow" style="color:var(--t2c);border-color:rgba(79,216,164,.3);background:rgba(79,216,164,.08);">中型顧問 · 步臻 / 競爭力 / 軟體商</span>
+  <div class="hdr-title">步臻低碳策略 × 競爭力企管 × 軟體商的 ESG 服務模式</div>
+  <div class="hdr-right">7 / 10</div>
+</div>
+<div class="body" style="padding:16px 22px;">
+  <div class="g3">
+    <!-- 步臻 -->
+    <div class="col">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--t2c);"></div>
+        <span style="font-size:12px;font-weight:800;color:var(--white);">步臻低碳策略</span>
+      </div>
+      <span class="badge" style="background:rgba(79,216,164,.12);color:var(--t2c);border:1px solid rgba(79,216,164,.25);width:fit-content;margin-bottom:8px;">碳費 / CBAM 切入</span>
+      <div class="svc"><div class="svc-icon">💰</div><div><div class="svc-title">碳費因應策略</div><div class="svc-desc">計算企業的碳費負擔、評估自主減量計畫可行性、選擇最划算的費率方案。財務語言最強，最接近 CFO 語言。費用：8–20 萬。</div></div></div>
+      <div class="svc"><div class="svc-icon">🇪🇺</div><div><div class="svc-title">CBAM 申報輔導</div><div class="svc-desc">幫出口鋼鐵、水泥、鋁的廠商計算產品內嵌排放、準備歐盟 CBAM 申報文件。2026 正式收費前需求急迫。費用：10–25 萬。</div></div></div>
+      <div class="svc"><div class="svc-icon">🔬</div><div><div class="svc-title">碳盤查 + 碳足跡</div><div class="svc-desc">標準服務，但從碳費和 CBAM 的財務角度切入，比其他顧問更能說服財務部門。費用：8–20 萬。</div></div></div>
+      <div class="card" style="padding:10px 12px;">
+        <div style="font-size:9.5px;color:var(--muted);margin-bottom:4px;">客群</div>
+        <div style="font-size:10px;color:var(--light);line-height:1.5;">高排放製造業（鋼鐵、化工）、出口歐盟廠商。ESG 動機是直接財務壓力，不是形象。<br><br><span style="color:var(--red);font-size:9.5px;">弱點：</span>太專注碳費和 CBAM，GRI 報告書和 IFRS S1/S2 能力較弱。</div>
+      </div>
+    </div>
+    <!-- 競爭力 -->
+    <div class="col">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--gold);"></div>
+        <span style="font-size:12px;font-weight:800;color:var(--white);">競爭力企管</span>
+      </div>
+      <span class="badge" style="background:rgba(255,184,0,.12);color:var(--gold);border:1px solid rgba(255,184,0,.25);width:fit-content;margin-bottom:8px;">ISO認證 + ESG輔導</span>
+      <div class="svc"><div class="svc-icon">🏅</div><div><div class="svc-title">ISO 14064 / 14067 認證輔導</div><div class="svc-desc">幫企業建立符合 ISO 標準的管理系統，準備取得認證。既有 ISO 9001、14001 客戶的延伸服務。費用：5–15 萬/認證。</div></div></div>
+      <div class="svc"><div class="svc-icon">📚</div><div><div class="svc-title">ESG 教育訓練</div><div class="svc-desc">從董事會到基層員工的 ESG 培訓課程。門檻低、競爭激烈，通常是其他服務的附加或入門產品。費用：1–5 萬/場。</div></div></div>
+      <div class="svc"><div class="svc-icon">📋</div><div><div class="svc-title">永續報告書（基礎款）</div><div class="svc-desc">最基礎的 GRI 報告書服務，「能過關就好」的版本。深度和設計比四大和成創都差，但費用也最低。費用：15–35 萬。</div></div></div>
+      <div class="card" style="padding:10px 12px;">
+        <div style="font-size:9.5px;color:var(--muted);margin-bottom:4px;">客群</div>
+        <div style="font-size:10px;color:var(--light);line-height:1.5;">已在跟他們做 ISO 認證的傳統製造業，是既有客戶延伸。ESG 需求最基礎。<br><br><span style="color:var(--red);font-size:9.5px;">弱點：</span>服務深度最淺，追求「有交差就好」，無法應對 IFRS S1/S2 的複雜需求。</div>
+      </div>
+    </div>
+    <!-- 軟體商 -->
+    <div class="col">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);"></div>
+        <span style="font-size:12px;font-weight:800;color:var(--white);">軟體商：鼎新 / 昕力</span>
+      </div>
+      <span class="badge" style="background:rgba(0,194,255,.1);color:var(--accent);border:1px solid rgba(0,194,255,.25);width:fit-content;margin-bottom:8px;">SaaS + 顧問混合</span>
+      <div class="svc"><div class="svc-icon">💻</div><div><div class="svc-title">鼎新「碳總管」</div><div class="svc-desc">整合鼎新 ERP 數據自動計算 Scope 1&2。軟體授權 5–20 萬/年。<span style="color:var(--red);">不做報告書、不做 IFRS S1/S2、不做 Scope 3。</span></div></div></div>
+      <div class="svc"><div class="svc-icon">🌿</div><div><div class="svc-title">昕力 GreenSwift</div><div class="svc-desc">永續管理平台 + 輔導服務一體，與 TÜV NORD 合作確信。平台 + 顧問合計 30–60 萬。<span style="color:var(--red);">報告書品質參差，Scope 3 能力薄弱。</span></div></div></div>
+      <div class="svc"><div class="svc-icon">☁️</div><div><div class="svc-title">共同特色</div><div class="svc-desc">賣軟體是本業，顧問是附加。跨系統整合能力弱（只整合自家 ERP）。客戶被綁在既有系統生態圈裡。</div></div></div>
+      <div class="card" style="padding:10px 12px;">
+        <div style="font-size:9.5px;color:var(--muted);margin-bottom:4px;">客群</div>
+        <div style="font-size:10px;color:var(--light);line-height:1.5;">已使用該公司 ERP 的企業，是既有客戶延伸。ESG 功能是 ERP 的附加模組。<br><br><span style="color:var(--green);font-size:9.5px;">機會：</span>這群客戶有數位化基礎但報告書能力不足，可以成為我們的合作對象。</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pline"><div class="pfill" style="width:70%"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- S8: 成品全覽 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide" id="s8" data-sec="DEL">
+<div class="sb">
+  <div class="sb-logo">S</div>
+  <div class="sb-btn" onclick="jumpSec('OV')">總覽</div>
+  <div class="sb-btn" onclick="jumpSec('BIG4')">四大</div>
+  <div class="sb-btn" onclick="jumpSec('T2')">中型</div>
+  <div class="sb-btn on" onclick="jumpSec('DEL')">成品</div>
+  <div class="sb-dots" id="d8"></div>
+</div>
+<div class="hdr">
+  <span class="hdr-eyebrow" style="color:var(--green);border-color:rgba(0,229,160,.3);background:rgba(0,229,160,.08);">成品解析</span>
+  <div class="hdr-title">競爭者的成品到底是什麼——逐件拆解</div>
+  <div class="hdr-right">8 / 10</div>
+</div>
+<div class="body" style="padding:16px 22px;">
+  <div class="g2">
+    <div class="col">
+      <!-- 永續報告書 -->
+      <div class="card" style="border-left:3px solid var(--accent);padding:12px 14px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:18px;">📄</span>
+          <div>
+            <div style="font-size:12px;font-weight:800;color:var(--white);">永續報告書（主要成品）</div>
+            <div style="font-size:9.5px;color:var(--muted);">四大：80–150頁 · 中型：60–100頁 · 軟體商：不做</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div style="font-size:10.5px;color:var(--light);padding:5px 10px;background:rgba(0,194,255,.05);border-radius:6px;border-left:2px solid var(--accent);">封面 + 公司永續願景聲明（董事長 / CEO 致詞）</div>
+          <div style="font-size:10.5px;color:var(--light);padding:5px 10px;background:rgba(0,194,255,.05);border-radius:6px;border-left:2px solid var(--accent);">重大性議題矩陣（對應雙重重大性原則）</div>
+          <div style="font-size:10.5px;color:var(--light);padding:5px 10px;background:rgba(0,194,255,.05);border-radius:6px;border-left:2px solid var(--accent);">E：溫室氣體排放量（Scope 1/2，含圖表）、用水量、廢棄物、能源</div>
+          <div style="font-size:10.5px;color:var(--light);padding:5px 10px;background:rgba(0,194,255,.05);border-radius:6px;border-left:2px solid var(--accent);">S：員工人數、薪資性別差距、職安事故率、供應鏈勞工</div>
+          <div style="font-size:10.5px;color:var(--light);padding:5px 10px;background:rgba(0,194,255,.05);border-radius:6px;border-left:2px solid var(--accent);">G：董事會組成、反貪腐政策、股東大會出席率</div>
+          <div style="font-size:10.5px;color:var(--light);padding:5px 10px;background:rgba(0,194,255,.05);border-radius:6px;border-left:2px solid var(--accent);">GRI 索引附件（每個 GRI 準則對應頁碼）</div>
+          <div style="font-size:10.5px;color:var(--light);padding:5px 10px;background:rgba(0,194,255,.05);border-radius:6px;border-left:2px solid var(--accent);">TCFD / IFRS S2 揭露章節（大型企業才有）</div>
+        </div>
+      </div>
+      <!-- 確信聲明書 -->
+      <div class="card" style="border-left:3px solid var(--green);padding:12px 14px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:18px;">🔏</span>
+          <div>
+            <div style="font-size:12px;font-weight:800;color:var(--white);">確信聲明書</div>
+            <div style="font-size:9.5px;color:var(--muted);">2–4 頁 · 附在報告書後面 · 四大 / SGS / BSI 出具</div>
+          </div>
+        </div>
+        <div style="font-size:10.5px;color:var(--light);line-height:1.6;">包含：確信機構名稱和資格聲明、確信範圍（哪些數據被查核）、確信等級（有限 / 合理）、確信標準（ISAE 3000 或 ISO 14064-3）、查核程序說明、結論聲明。<br><br><strong style="color:var(--green);">這份文件是報告書能被外界信任的關鍵。</strong>沒有確信聲明書的報告書，法規上可以過，但投資人和大客戶的信任度低很多。</div>
+      </div>
+    </div>
+    <div class="col">
+      <!-- 盤查報告 -->
+      <div class="card" style="border-left:3px solid var(--gold);padding:12px 14px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:18px;">📊</span>
+          <div>
+            <div style="font-size:12px;font-weight:800;color:var(--white);">溫室氣體盤查報告書</div>
+            <div style="font-size:9.5px;color:var(--muted);">30–60 頁 · 通常先於報告書完成 · 中型顧問的核心產出</div>
+          </div>
+        </div>
+        <div style="font-size:10.5px;color:var(--light);line-height:1.6;">包含：盤查邊界說明（哪些廠、哪些設施）、排放源清單（鍋爐、車輛、用電等）、各排放源活動數據和係數、Scope 1 / 2 排放量計算過程、彙整表和趨勢圖、方法學說明（ISO 14064-1 符合性聲明）。<br><br><strong style="color:var(--gold);">這是給第三方確信機構用的底稿文件。</strong>確信機構查的就是這份報告裡的每筆數字。</div>
+      </div>
+      <!-- 其他成品 -->
+      <div class="card" style="padding:12px 14px;">
+        <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">其他常見成品</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="svc" style="padding:7px 10px;"><div class="svc-icon" style="font-size:13px;">🌡️</div><div><div class="svc-title" style="font-size:10.5px;">氣候情境分析報告</div><div class="svc-desc" style="font-size:9.5px;">IFRS S2 / TCFD 要求，30–50頁，量化1.5度和3度情境下的財務衝擊。只有四大做，費用50萬+。</div></div></div>
+          <div class="svc" style="padding:7px 10px;"><div class="svc-icon" style="font-size:13px;">🗺️</div><div><div class="svc-title" style="font-size:10.5px;">碳中和路徑圖</div><div class="svc-desc" style="font-size:9.5px;">圖示化的減碳時程，標示2030、2040、2050年各里程碑和對應措施。通常10–20頁的簡報格式。</div></div></div>
+          <div class="svc" style="padding:7px 10px;"><div class="svc-icon" style="font-size:13px;">📋</div><div><div class="svc-title" style="font-size:10.5px;">GRI 索引表</div><div class="svc-desc" style="font-size:9.5px;">列出所有適用的 GRI 準則編號、揭露要求、對應頁碼。是報告書的標準附件，通常 5–15頁。</div></div></div>
+          <div class="svc" style="padding:7px 10px;"><div class="svc-icon" style="font-size:13px;">🏅</div><div><div class="svc-title" style="font-size:10.5px;">DJSI 問卷填寫文件</div><div class="svc-desc" style="font-size:9.5px;">S&P Global 問卷的填寫版本和佐證文件。只有大型企業申請 DJSI 時才需要，不對外公開。</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pline"><div class="pfill" style="width:80%"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- S9: 費用全比較 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide" id="s9" data-sec="DEL">
+<div class="sb">
+  <div class="sb-logo">S</div>
+  <div class="sb-btn" onclick="jumpSec('OV')">總覽</div>
+  <div class="sb-btn" onclick="jumpSec('BIG4')">四大</div>
+  <div class="sb-btn" onclick="jumpSec('T2')">中型</div>
+  <div class="sb-btn on" onclick="jumpSec('DEL')">成品</div>
+  <div class="sb-dots" id="d9"></div>
+</div>
+<div class="hdr">
+  <span class="hdr-eyebrow" style="color:var(--green);border-color:rgba(0,229,160,.3);background:rgba(0,229,160,.08);">成品解析</span>
+  <div class="hdr-title">所有玩家費用完整比較 × 我們在哪裡</div>
+  <div class="hdr-right">9 / 10</div>
+</div>
+<div class="body" style="padding:16px 22px;">
+  <table class="tbl" style="margin-bottom:14px;">
+    <thead>
+      <tr>
+        <th style="width:110px;">玩家</th>
+        <th style="width:80px;">類型</th>
+        <th>核心服務</th>
+        <th style="width:120px;">費用範圍</th>
+        <th style="width:90px;">確信資格</th>
+        <th>致命弱點</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong style="color:var(--kpmg);">KPMG 安侯</strong></td>
+        <td><span class="badge" style="background:rgba(255,75,75,.15);color:var(--red);border:1px solid rgba(255,75,75,.3);">四大</span></td>
+        <td>DJSI + 報告書 + 確信 + IFRS S1/S2</td>
+        <td><strong style="color:var(--kpmg);">200–800萬/年</strong></td>
+        <td><span style="color:var(--green);">✓ 有</span></td>
+        <td style="color:var(--muted);">費用高、容量有限、中小企業排不進去</td>
+      </tr>
+      <tr>
+        <td><strong style="color:var(--pwc);">PwC 資誠</strong></td>
+        <td><span class="badge" style="background:rgba(255,75,75,.15);color:var(--red);border:1px solid rgba(255,75,75,.3);">四大</span></td>
+        <td>氣候財務風險 + 報告書 + 確信</td>
+        <td><strong style="color:var(--pwc);">200–700萬/年</strong></td>
+        <td><span style="color:var(--green);">✓ 有</span></td>
+        <td style="color:var(--muted);">氣候情境分析費用最高，中小企業完全負擔不起</td>
+      </tr>
+      <tr>
+        <td><strong style="color:var(--deloitte);">Deloitte</strong></td>
+        <td><span class="badge" style="background:rgba(255,75,75,.15);color:var(--red);border:1px solid rgba(255,75,75,.3);">四大</span></td>
+        <td>RBA 稽核 + 碳中和路徑 + 報告書</td>
+        <td><strong style="color:var(--deloitte);">150–600萬/年</strong></td>
+        <td><span style="color:var(--green);">✓ 有</span></td>
+        <td style="color:var(--muted);">製造業導向，RBA 稽核費用高</td>
+      </tr>
+      <tr>
+        <td><strong style="color:var(--ey);">EY 安永</strong></td>
+        <td><span class="badge" style="background:rgba(255,75,75,.15);color:var(--red);border:1px solid rgba(255,75,75,.3);">四大</span></td>
+        <td>治理強化 + 薪酬連結 + 報告書</td>
+        <td><strong style="color:var(--ey);">150–600萬/年</strong></td>
+        <td><span style="color:var(--green);">✓ 有</span></td>
+        <td style="color:var(--muted);">治理顧問太專，全套ESG深度不及KPMG</td>
+      </tr>
+      <tr>
+        <td><strong style="color:var(--t2a);">成創永續</strong></td>
+        <td><span class="badge" style="background:rgba(124,110,250,.12);color:var(--t2a);border:1px solid rgba(124,110,250,.25);">中型</span></td>
+        <td>ISO 14064 盤查 + GRI 報告書</td>
+        <td><strong style="color:var(--t2a);">20–60萬/年</strong></td>
+        <td><span style="color:var(--red);">✗ 無</span><br><span style="font-size:9px;color:var(--muted);">確信另找</span></td>
+        <td style="color:var(--muted);">人力有限、年案量頂多幾十件、知識留在顧問身上</td>
+      </tr>
+      <tr>
+        <td><strong style="color:var(--t2b);">ESGIG</strong></td>
+        <td><span class="badge" style="background:rgba(250,110,138,.12);color:var(--t2b);border:1px solid rgba(250,110,138,.25);">中型</span></td>
+        <td>ISO 14064 + SBTi + RBA + 報告書</td>
+        <td><strong style="color:var(--t2b);">25–60萬/年</strong></td>
+        <td><span style="color:var(--red);">✗ 無</span></td>
+        <td style="color:var(--muted);">規模小、人力不足，Scope 3 無系統化工具</td>
+      </tr>
+      <tr>
+        <td><strong style="color:var(--t2c);">步臻低碳</strong></td>
+        <td><span class="badge" style="background:rgba(79,216,164,.1);color:var(--t2c);border:1px solid rgba(79,216,164,.2);">中型</span></td>
+        <td>碳費策略 + CBAM + 盤查</td>
+        <td><strong style="color:var(--t2c);">8–25萬/案</strong></td>
+        <td><span style="color:var(--red);">✗ 無</span></td>
+        <td style="color:var(--muted);">GRI報告書和IFRS S1/S2能力弱</td>
+      </tr>
+      <tr>
+        <td><strong style="color:var(--accent);">鼎新 / 昕力</strong></td>
+        <td><span class="badge" style="background:rgba(0,194,255,.1);color:var(--accent);border:1px solid rgba(0,194,255,.25);">軟體商</span></td>
+        <td>碳盤查 SaaS（不做完整報告書）</td>
+        <td><strong style="color:var(--accent);">5–60萬/年</strong></td>
+        <td><span style="color:var(--red);">✗ 無</span></td>
+        <td style="color:var(--muted);">只算數字不做報告、不做Scope 3、跨系統整合弱</td>
+      </tr>
+      <tr style="background:rgba(0,229,160,.05);">
+        <td><strong style="color:var(--green);">Solvyn AI</strong></td>
+        <td><span class="badge" style="background:rgba(0,229,160,.15);color:var(--green);border:1px solid rgba(0,229,160,.3);">AI平台</span></td>
+        <td>全流程：盤查 + 法規映射 + 報告書 + Scope 3</td>
+        <td><strong style="color:var(--green);">8–100萬/年</strong><br><span style="font-size:9px;color:var(--muted);">依方案</span></td>
+        <td><span style="color:var(--gold);">△</span><br><span style="font-size:9px;color:var(--muted);">協助準備<br>確信底稿</span></td>
+        <td style="color:var(--green);">唯一能同時做到：低費用 + 全流程 + 規模化 + 法規即時 + Scope 3</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="hl" style="background:rgba(0,229,160,.05);border-color:rgba(0,229,160,.2);">
+    <p><strong style="color:var(--green);">📌 關鍵洞察</strong>：沒有任何玩家同時做到「低費用 + 完整報告書 + 規模化 + Scope 3 執行」。四大只做一個面向：貴但完整。中型顧問只做一個面向：便宜但容量有限。軟體商只做盤查數字。<strong>Solvyn AI 是第一個試圖把這四個全部做到的玩家。這就是我們的市場定位。</strong></p>
+  </div>
+</div>
+<div class="pline"><div class="pfill" style="width:90%"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- S10: 競合策略 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="slide" id="s10" data-sec="DEL">
+<div class="sb">
+  <div class="sb-logo">S</div>
+  <div class="sb-btn" onclick="jumpSec('OV')">總覽</div>
+  <div class="sb-btn" onclick="jumpSec('BIG4')">四大</div>
+  <div class="sb-btn" onclick="jumpSec('T2')">中型</div>
+  <div class="sb-btn on" onclick="jumpSec('DEL')">成品</div>
+  <div class="sb-dots" id="d10"></div>
+</div>
+<div class="hdr">
+  <span class="hdr-eyebrow" style="color:var(--green);border-color:rgba(0,229,160,.3);background:rgba(0,229,160,.08);">成品解析</span>
+  <div class="hdr-title">競合策略：誰是敵人、誰可以合作、怎麼打</div>
+  <div class="hdr-right">10 / 10</div>
+</div>
+<div class="body" style="padding:16px 22px;">
+  <div class="g3" style="margin-bottom:14px;">
+    <!-- 直接競爭 -->
+    <div class="col">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span style="font-size:14px;">⚔️</span>
+        <span style="font-size:12px;font-weight:800;color:var(--red);">直接競爭——搶同一批客戶</span>
+      </div>
+      <div class="svc" style="border-color:rgba(255,75,75,.2);"><div class="svc-icon">🏢</div><div><div class="svc-title" style="color:var(--red);">成創永續 / ESGIG</div><div class="svc-desc">搶的客群完全重疊：中小型製造業上市公司，20–80億資本額。他們的弱點（人力有限、無法規模化）正是我們的優勢。<br><strong>打法：比他們快3倍、便宜一半、有數位底稿。</strong></div></div></div>
+      <div class="svc" style="border-color:rgba(255,75,75,.2);"><div class="svc-icon">💻</div><div><div class="svc-title" style="color:var(--red);">鼎新碳總管 / 昕力 GreenSwift</div><div class="svc-desc">他們只做盤查數字，我們做全流程。客戶用了他們還是缺報告書，可以跟他們說：「你們的盤查數字我們可以導入，然後幫你完成後面的報告書。」<br><strong>打法：補充而不是取代，後期切入。</strong></div></div></div>
+      <div class="svc" style="border-color:rgba(255,75,75,.2);"><div class="svc-icon">🏫</div><div><div class="svc-title" style="color:var(--red);">步臻低碳策略</div><div class="svc-desc">切入點不同（他們從碳費和CBAM財務痛點）但最終客戶重疊。<br><strong>打法：我們的財務話術要比他們強，同時能做完完整報告書，他們做不到。</strong></div></div></div>
+    </div>
+    <!-- 不直接競爭 -->
+    <div class="col">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span style="font-size:14px;">🤝</span>
+        <span style="font-size:12px;font-weight:800;color:var(--gold);">不直接競爭——不同客群</span>
+      </div>
+      <div class="svc" style="border-color:rgba(255,184,0,.2);"><div class="svc-icon">🏛️</div><div><div class="svc-title" style="color:var(--gold);">四大（KPMG / PwC / Deloitte / EY）</div><div class="svc-desc">他們的客戶是台積電等級，不是我們的目標市場。硬搶四大客戶不是正確策略，費用預期不同、需求複雜度不同。<br><strong>不要去搶，等他們的客戶往下介紹子公司和供應商。</strong></div></div></div>
+      <div class="svc" style="border-color:rgba(255,184,0,.2);"><div class="svc-icon">🏅</div><div><div class="svc-title" style="color:var(--gold);">競爭力企管</div><div class="svc-desc">他們的客群是最基礎的「有交差就好」企業，對品質和速度要求最低。這群客戶對我們的服務可能過度，但未來他們想升級時可以切入。<br><strong>現在不打，之後是機會。</strong></div></div></div>
+      <div class="svc" style="border-color:rgba(255,184,0,.2);"><div class="svc-icon">🎓</div><div><div class="svc-title" style="color:var(--gold);">今周刊ESG學院 / BSI / SGS</div><div class="svc-desc">做的是訓練課程和確信，不是顧問服務，跟我們不衝突。SGS / BSI 反而是我們的合作夥伴——幫客戶做確信時，我們的底稿讓他們的查核工作更容易。</div></div></div>
+    </div>
+    <!-- 潛在合作 -->
+    <div class="col">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span style="font-size:14px;">🚀</span>
+        <span style="font-size:12px;font-weight:800;color:var(--green);">潛在合作——值得認真思考</span>
+      </div>
+      <div class="svc" style="border-color:rgba(0,229,160,.2);"><div class="svc-icon">🤝</div><div><div class="svc-title" style="color:var(--green);">把工具賣給中型顧問公司</div><div class="svc-desc">成創、ESGIG 的痛點：人力不夠、案量有限。我們的解法：讓他們用我們的平台服務他們的客戶，他們收顧問費，我們收平台授權費。他們擴大服務量，我們快速獲得客戶基礎。<br><strong>這個B2B2C模式阻力最小、擴張最快。</strong></div></div></div>
+      <div class="svc" style="border-color:rgba(0,229,160,.2);"><div class="svc-icon">🔗</div><div><div class="svc-title" style="color:var(--green);">與確信機構建立合作</div><div class="svc-desc">SGS、BSI、TÜV NORD 的確信業務量跟報告書數量正相關。我們的客戶增加 = 確信業務增加。可以談轉介合作：我們介紹客戶去做確信，他們介紹需要系統的客戶給我們。</div></div></div>
+      <div class="svc" style="border-color:rgba(0,229,160,.2);"><div class="svc-icon">📊</div><div><div class="svc-title" style="color:var(--green);">與ERP廠商補充合作</div><div class="svc-desc">鼎新、昕力的客戶有數位化基礎但缺報告書。我們可以提供「上層服務」：他們的盤查數字匯入我們的系統，我們輸出完整報告書。不競爭，填補對方的缺口。</div></div></div>
+    </div>
+  </div>
+  <div class="hl" style="background:rgba(0,229,160,.05);border-color:rgba(0,229,160,.2);">
+    <p><strong style="color:var(--green);">📌 最重要的一個策略決策</strong>：<strong>先打還是先合作？</strong>直接開發客戶的速度慢但毛利高；透過中型顧問公司當通路速度快但要分潤。建議初期兩條路並行——直接開發3到5個指標客戶建立案例，同時接觸1到2家中型顧問談平台合作，看哪條路轉化率更高再加重資源。</p>
+  </div>
+</div>
+<div class="pline"><div class="pfill" style="width:100%"></div></div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button onclick="go(-1)">◀</button>
+  <span class="nav-lbl" id="nav-lbl">總覽 · 市場架構</span>
+  <button onclick="go(1)">▶</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const N = slides.length;
+let cur = 0;
+
+const titles = [
+  '總覽 · 市場架構',
+  'KPMG 安侯永續',
+  'PwC 資誠 × EY 安永',
+  'Deloitte 勤業眾信',
+  '四大 · 費用比較表',
+  '成創永續 × ESGIG',
+  '步臻 × 競爭力 × 軟體商',
+  '成品全解析',
+  '費用完整比較',
+  '競合策略'
+];
+
+const secMap = {
+  'OV': [0],
+  'BIG4': [1,2,3,4],
+  'T2': [5,6],
+  'DEL': [7,8,9]
+};
+
+function go(d){ goTo((cur+d+N)%N); }
+
+function goTo(idx){
+  slides[cur].classList.remove('active');
+  cur = idx;
+  slides[cur].classList.add('active');
+  document.getElementById('nav-lbl').textContent = titles[cur];
+  updateAll();
+}
+
+function jumpSec(sec){
+  const first = secMap[sec][0];
+  goTo(first);
+}
+
+function updateAll(){
+  // update sidebar active state inside current slide
+  const sb = slides[cur].querySelector('.sb');
+  if(sb){
+    sb.querySelectorAll('.sb-btn').forEach(btn => {
+      const sec = btn.getAttribute('onclick').match(/'(\w+)'/)?.[1];
+      if(sec){
+        const isActive = secMap[sec] && secMap[sec].includes(cur);
+        btn.classList.toggle('on', isActive);
+      }
+    });
+    // dots
+    const dotWrap = sb.querySelector('.sb-dots');
+    if(dotWrap){
+      dotWrap.innerHTML = '';
+      for(let i=0;i<N;i++){
+        const d = document.createElement('div');
+        d.className = 'dot' + (i===cur?' on':'');
+        d.onclick = ()=>goTo(i);
+        dotWrap.appendChild(d);
+      }
+    }
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') go(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') go(-1);
+});
+
+updateAll();
+</script>
+</body>
+</html>
